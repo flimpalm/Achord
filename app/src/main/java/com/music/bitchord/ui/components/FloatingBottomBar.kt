@@ -89,7 +89,9 @@ internal fun tabLabelStyle(): TextStyle =
 internal val GlassSpring = spring<Float>(dampingRatio = 0.72f, stiffness = 320f)
 internal const val STRETCH = 0.16f
 internal const val SQUASH =
-    0.5f@OptIn(ExperimentalHazeMaterialsApi::class)
+    0.5f
+
+@OptIn(ExperimentalHazeMaterialsApi::class)
 @Composable
 fun FloatingBottomBar(
     tabs: List<BottomTab>,
