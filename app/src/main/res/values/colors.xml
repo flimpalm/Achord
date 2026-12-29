@@ -10,4 +10,13 @@
     <!-- BitChord's red, from the launcher icon's gradient: Android Auto's accent. -->
     <color name="bitchord_red">#FFFA233B</color>
     <color name="bitchord_red_light">#FFFB5C74</color>
+ 
+    <!-- Achord AMOLED and glass -->
+    <color name="achord_background">#FF000000</color>
+    <color name="achord_background_raised">#FF0A0A0C</color>
+    <color name="achord_surface">#FF1C1C1E</color>
+    <color name="achord_surface_glass">#CC1C1C1E</color> <!-- 80% -->
+    <color name="achord_hairline">#1FFFFFFF</color>
+    <color name="achord_text_primary">#FFF5F5F7</color>
+    <color name="achord_text_secondary">#FF8E8E93</color>
 </resources>
