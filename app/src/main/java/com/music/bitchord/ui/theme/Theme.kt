@@ -1,8 +1,9 @@
 package com.music.bitchord.ui.theme
 
-import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.Typography
@@ -16,55 +17,76 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppFont
 
-// Apple Music's signature red. No longer the primary accent, but kept for the
-// spots (Replay's rank badge) that want that specific red regardless of theme.
+// Apple Music's signature red, kept for Replay rank badges and highlights.
 val AccentRed = Color(0xFFFA2D48)
 
+// Mochy-inspired soft warm-white & glassmorphic surface tokens
+val MochyGlassDark = Color(0xCC16161A)
+val MochyCardDark = Color(0xFF141418)
+val MochyBorderDark = Color(0x26FFFFFF)
+
 private val DarkColors = darkColorScheme(
-    primary = Color.White,
-    onPrimary = Color.Black,
-    background = Color.Black,
-    onBackground = Color.White,
-    surface = Color(0xFF0D0D0F),
-    onSurface = Color.White,
-    surfaceVariant = Color(0xFF1C1C1E),
-    onSurfaceVariant = Color(0xFF8E8E93),
-    outline = Color(0xFF2C2C2E),
+    primary = Color(0xFFF5F5F7),
+    onPrimary = Color(0xFF09090B),
+    primaryContainer = Color(0xFF242429),
+    onPrimaryContainer = Color(0xFFF5F5F7),
+    secondary = Color(0xFFD1D1D6),
+    onSecondary = Color(0xFF09090B),
+    secondaryContainer = Color(0xFF1E1E24),
+    onSecondaryContainer = Color(0xFFE5E5EA),
+    background = Color(0xFF000000),
+    onBackground = Color(0xFFF5F5F7),
+    surface = Color(0xFF070709),
+    onSurface = Color(0xFFF5F5F7),
+    surfaceVariant = Color(0xFF16161B),
+    onSurfaceVariant = Color(0xFF98989F),
+    surfaceContainerLowest = Color(0xFF000000),
+    surfaceContainerLow = Color(0xFF0E0E12),
+    surfaceContainer = Color(0xFF141419),
+    surfaceContainerHigh = Color(0xFF1C1C22),
+    surfaceContainerHighest = Color(0xFF25252D),
+    outline = Color(0xFF2A2A32),
+    outlineVariant = Color(0x1FFFFFFF),
 )
 
 private val LightColors = lightColorScheme(
-    primary = Color.Black,
+    primary = Color(0xFF111114),
     onPrimary = Color.White,
-    background = Color.White,
-    onBackground = Color.Black,
-    surface = Color(0xFFF7F7F9),
-    onSurface = Color.Black,
-    surfaceVariant = Color(0xFFF2F2F7),
+    primaryContainer = Color(0xFFEAEAEE),
+    onPrimaryContainer = Color(0xFF111114),
+    secondary = Color(0xFF3A3A3C),
+    onSecondary = Color.White,
+    secondaryContainer = Color(0xFFF0F0F5),
+    onSecondaryContainer = Color(0xFF1C1C1E),
+    background = Color(0xFFFAFAFC),
+    onBackground = Color(0xFF111114),
+    surface = Color(0xFFF5F5F8),
+    onSurface = Color(0xFF111114),
+    surfaceVariant = Color(0xFFEEEEF2),
     onSurfaceVariant = Color(0xFF6E6E73),
-    outline = Color(0xFFE5E5EA),
+    surfaceContainerLowest = Color.White,
+    surfaceContainerLow = Color(0xFFF6F6F9),
+    surfaceContainer = Color(0xFFF0F0F4),
+    surfaceContainerHigh = Color(0xFFE8E8EE),
+    surfaceContainerHighest = Color(0xFFE0E0E7),
+    outline = Color(0xFFDCDCE2),
+    outlineVariant = Color(0x1A000000),
 )
 
-/**
- * SF Pro Display, the face Apple Music itself is set in, drawn one weight
- * lighter than it is asked for.
- *
- * Measured against Apple Music's own screens, every weight here came out a
- * cut heavier than the same text there: its titles are Semibold where these
- * asked for Bold, its metadata Medium where these asked for Semibold. The
- * shift is made once, in the family, so it reaches the type scale and every
- * weight set in place alike and keeps the steps between them: Heavy draws
- * Bold, Bold draws Semibold, Semibold draws Medium, Medium draws Regular.
- * Regular stays Regular — no lighter cut is bundled, and Apple's body text is
- * Regular too. A FontWeight in this app therefore names the step it sits at in
- * the scale, not the cut it draws.
- *
- * Compose synthesises nothing, so a weight outside these falls back to the
- * nearest one listed.
- */
+// Mochy + Apple Music generous rounded corners across cards, sheets, and buttons
+private val MochyShapes = Shapes(
+    extraSmall = RoundedCornerShape(10.dp),
+    small = RoundedCornerShape(14.dp),
+    medium = RoundedCornerShape(20.dp),
+    large = RoundedCornerShape(26.dp),
+    extraLarge = RoundedCornerShape(32.dp),
+)
+
 val SFProDisplay = FontFamily(
     Font(R.font.sf_pro_display_regular, FontWeight.W400),
     Font(R.font.sf_pro_display_regular, FontWeight.W500),
@@ -73,15 +95,6 @@ val SFProDisplay = FontFamily(
     Font(R.font.sf_pro_display_bold, FontWeight.W800),
 )
 
-/*
- * Letter spacing measured off Apple Music's own screens: the spacing the
- * bundled Display cut needs, at the weight it draws, to set a line to the
- * width Apple sets it. Apple sets text under 20pt in SF Pro Text, which is
- * spaced looser than Display, so the small sizes open up — about +0.25 to
- * +0.4 at 12 to 14 — and the spacing closes as the size grows, to just under
- * nothing for semibold titles at 18 to 24. The large titles had nothing to
- * measure against and follow the same trend.
- */
 private val BitChordTypography = Typography(
     displayLarge = TextStyle(fontWeight = FontWeight.W800, fontSize = 34.sp, letterSpacing = (-0.5).sp),
     headlineLarge = TextStyle(fontWeight = FontWeight.W800, fontSize = 30.sp, letterSpacing = (-0.4).sp),
@@ -94,11 +107,6 @@ private val BitChordTypography = Typography(
     labelSmall = TextStyle(fontWeight = FontWeight.W600, fontSize = 11.sp, letterSpacing = 0.3.sp),
 ).withFamily(SFProDisplay)
 
-/**
- * SF Pro Display as the app first shipped it, before [SFProDisplay] moved every
- * weight a cut lighter: each weight draws its own cut, Heavy included. Kept for
- * [AppFont.LEGACY].
- */
 val SFProDisplayLegacy = FontFamily(
     Font(R.font.sf_pro_display_regular, FontWeight.W400),
     Font(R.font.sf_pro_display_medium, FontWeight.W500),
@@ -107,7 +115,6 @@ val SFProDisplayLegacy = FontFamily(
     Font(R.font.sf_pro_display_heavy, FontWeight.W800),
 )
 
-// Heavy, tight typography — the original scale [AppFont.LEGACY] restores.
 private val LegacyTypography = Typography(
     displayLarge = TextStyle(fontWeight = FontWeight.W800, fontSize = 34.sp, letterSpacing = (-0.8).sp),
     headlineLarge = TextStyle(fontWeight = FontWeight.W800, fontSize = 30.sp, letterSpacing = (-0.7).sp),
@@ -120,10 +127,6 @@ private val LegacyTypography = Typography(
     labelSmall = TextStyle(fontWeight = FontWeight.W600, fontSize = 11.sp),
 ).withFamily(SFProDisplayLegacy)
 
-/**
- * Vazirmatn for Persian UI, where SF Pro Display lacks Arabic-script glyphs.
- * Letter spacing stays at 0 so cursive Persian letters stay joined cleanly.
- */
 val Vazirmatn = FontFamily(
     Font(R.font.vazirmatn_regular, FontWeight.W400),
     Font(R.font.vazirmatn_medium, FontWeight.W500),
@@ -144,7 +147,6 @@ private val VazirmatnTypography = Typography(
     labelSmall = TextStyle(fontWeight = FontWeight.W600, fontSize = 11.sp),
 ).withFamily(Vazirmatn)
 
-/** Applies [family] to every style in the scale, so nothing is left on Roboto. */
 private fun Typography.withFamily(family: FontFamily) = Typography(
     displayLarge = displayLarge.copy(fontFamily = family),
     displayMedium = displayMedium.copy(fontFamily = family),
@@ -172,6 +174,7 @@ fun BitChordTheme(
     val isPersian = LocalConfiguration.current.locales.get(0)?.language == "fa"
     MaterialTheme(
         colorScheme = if (darkTheme) DarkColors else LightColors,
+        shapes = MochyShapes,
         typography = when {
             isPersian -> VazirmatnTypography
             font == AppFont.LEGACY -> LegacyTypography
@@ -181,16 +184,6 @@ fun BitChordTheme(
     )
 }
 
-/**
- * Draws the status and navigation bar glyphs dark or light.
- *
- * `enableEdgeToEdge()` decides this from the *system* dark-mode setting, which
- * is the wrong input the moment the in-app theme disagrees with it: Light theme
- * on a phone in dark mode left white icons on a white bar, invisible. The bars
- * have to follow the content the app is actually painting. The player supplies
- * its own stable light-icon value and paints contrast behind it; every other
- * surface follows the theme. Hence a parameter rather than reading it here.
- */
 @Composable
 fun SystemBarIcons(dark: Boolean) {
     val view = LocalView.current
@@ -203,4 +196,3 @@ fun SystemBarIcons(dark: Boolean) {
         }
     }
 }
-
